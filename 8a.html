@@ -1,0 +1,55 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Objects</title>
+  </head>
+  <body>
+   <script>
+    const basketball = {
+      price: 2095
+    };
+    console.log(basketball);
+    basketball.price += 500;
+    console.log(basketball);
+    basketball['delivery-time'] = '3 days';
+    console.log(basketball);
+
+    const product1 = {
+        name: 'basketball',
+        price: 3000
+      }
+      const product2 = {
+        name: 'racket',
+        price: 2000
+      }
+
+    function comparePrice(product1, product2) {
+
+      if (product1.price < product2.price) {
+        return product1
+      } else {
+        return product2 
+      }
+    }
+
+    console.log(comparePrice(product1, product2));
+
+    function isSameProduct(product1, product2) {
+      if (product1.name === product2.name && product1.price === product2.price) {
+        return true
+      } else {
+        return false
+      }
+    }
+    console.log(isSameProduct(product1, product2));
+
+    
+    console.log('Good Morning'.toLowerCase());
+    console.log('test'.repeat(2));
+
+
+
+
+   </script>
+  </body>
+</html>
