@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>Calculator</title>
+    <link rel="stylesheet" href="10i-calculator.css">
+
+  </head>
+
+  <body>
+
+    <p class="js-value calculator">Calculator</p>
+    <p>
+
+      <button onClick="
+      updateCalculation('1');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">1</button>
+  
+      <button onClick="
+      updateCalculation('2');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">2</button>
+  
+      <button onClick="
+      updateCalculation('3');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">3</button>
+  
+      <button onClick="
+      updateCalculation(' + ');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="orange-button">+</button>
+
+    </p>
+
+    <p>
+
+      <button onClick="
+      updateCalculation('4');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">4</button>
+  
+      <button onClick="
+      updateCalculation('5');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">5</button>
+  
+      <button onClick="
+      updateCalculation('6');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">6</button>
+  
+      <button onClick="
+      updateCalculation(' - ');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="orange-button">-</button>
+
+    </p>
+
+    <p>
+
+      <button onClick="
+      updateCalculation('7');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">7</button>
+  
+      <button onClick="
+      updateCalculation('8');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">8</button>
+  
+      <button onClick="
+      updateCalculation('9');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">9</button>
+  
+      <button onClick="
+      updateCalculation(' * ');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="orange-button">*</button>
+
+    </p>
+
+    <p>
+
+      <button onClick="
+      updateCalculation('0');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">0</button>
+  
+      <button onClick="
+      updateCalculation('.');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">.</button>
+  
+      <button onClick="
+      calculation = eval(calculation);
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="button">=</button>
+
+  
+      <button onClick="
+      updateCalculation(' / ');
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+      " class="orange-button">/</button>
+
+    </p>
+
+    <button onClick="
+      calculation = '';
+      displayCalculation();
+      localStorage.setItem('calculation', calculation);
+    " class="button clear-button">Clear</button>
+
+    <script src="10i-calculator.js"></script>
+
+  </body>
+</html>
