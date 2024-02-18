@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>App</title>
+    
+   </head>
+  <body>
+    
+    <button onclick="
+      startButton();
+    " class="js-start-button">Start</button>
+    <p></p>
+    <button onclick="
+      addToCart();
+    ">Add to Cart</button>
+    <p class="js-display-message"></p>
+    <button onclick="
+      messages++;
+    ">Add</button>
+    <button onclick="
+      messages--;
+      if(messages <= 0) {
+        stopNotification();
+      } 
+    ">Remove</button>
+
+   <script>
+    const add = () => {
+      console.log(2 + 3);
+    };
+    console.log(add());
+
+    function runTwice(funct) {
+      funct();
+      funct();
+    }
+    runTwice(add);
+
+    function startButton() {
+    const startButton = document.querySelector('.js-start-button');
+
+    setTimeout(() => {
+      startButton.innerHTML = 'Finished!';
+    }, 1000);
+
+    startButton.innerHTML = 'Loading...';
+    }
+
+    let timeoutId;
+
+    function addToCart() {
+    const displayButton = document.querySelector('.js-display-message');
+    displayButton.innerHTML = 'Added';
+
+    clearTimeout(timeoutId);
+
+    timeoutId = setTimeout(() => {
+      displayButton.innerHTML = '';
+    }, 2000);
+    }
+
+    let messages = 2;
+    let intervalId;
+    let isDisplayNotification;
+
+    intervalId = setInterval(() => {
+      if(document.title === 'App') {
+        document.title = `(${messages}) New messages`;
+      } else {
+        document.title = 'App';
+      }
+    }, 1000);
+
+    isDisplayNotification = true;
+
+    function stopNotification() {
+      clearInterval(intervalId);
+     document.title = 'App';
+    }
+
+    
+
+    
+   </script>
+  </body>
+</html>
+
+
+
+
+
+
