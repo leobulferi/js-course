@@ -6,23 +6,12 @@
    </head>
   <body>
     
-    <button onclick="
-      startButton();
-    " class="js-start-button">Start</button>
+    <button class="js-start-button">Start</button>
     <p></p>
-    <button onclick="
-      addToCart();
-    ">Add to Cart</button>
+    <button class="js-add-to-cart">Add to Cart</button>
     <p class="js-display-message"></p>
-    <button onclick="
-      messages++;
-    ">Add</button>
-    <button onclick="
-      messages--;
-      if(messages <= 0) {
-        stopNotification();
-      } 
-    ">Remove</button>
+    <button class="js-add-messages">Add</button>
+    <button class="js-remove-messages">Remove</button>
 
    <script>
     const add = () => {
@@ -30,25 +19,30 @@
     };
     console.log(add());
 
-    function runTwice(funct) {
+    const runTwice = funct => {
       funct();
       funct();
     }
     runTwice(add);
 
-    function startButton() {
-    const startButton = document.querySelector('.js-start-button');
+    const startingButton = document.querySelector('.js-start-button');
+    
 
+    const startButton = () => {
     setTimeout(() => {
-      startButton.innerHTML = 'Finished!';
+      startingButton.innerHTML = 'Finished!';
     }, 1000);
 
-    startButton.innerHTML = 'Loading...';
+    startingButton.innerHTML = 'Loading...';
     }
+
+    startingButton.addEventListener('click', startButton);
+    
+
 
     let timeoutId;
 
-    function addToCart() {
+    const addToCart = () => {
     const displayButton = document.querySelector('.js-display-message');
     displayButton.innerHTML = 'Added';
 
@@ -59,9 +53,14 @@
     }, 2000);
     }
 
+    document.querySelector('.js-add-to-cart').addEventListener('click', addToCart);
+
+
     let messages = 2;
     let intervalId;
     let isDisplayNotification;
+
+    document.querySelector('.js-add-messages').addEventListener('click', () => messages++);
 
     intervalId = setInterval(() => {
       if(document.title === 'App') {
@@ -78,6 +77,12 @@
      document.title = 'App';
     }
 
+    document.querySelector('.js-remove-messages').addEventListener('click', () => {
+      messages--;
+      if(messages <= 0) {
+        stopNotification();
+      }
+    })
     
 
     

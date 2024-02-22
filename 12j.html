@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+  <head>
+    <title>App</title>
+    
+   </head>
+  <body>
+   
+
+   <script>
+    const multiply = (num1, num2) => num1 * num2;
+    console.log(multiply(7, 10));
+
+    function countPositive(nums) {
+      let greaterThanZero = 0;
+      nums.forEach((num) => {
+        if (num > 0) {
+          greaterThanZero++;
+        }
+      });
+      return greaterThanZero;
+    }
+    console.log(countPositive([1, -3, 5]));
+
+    function addNum(array, num) {
+      return array.map(value => value + num);
+    }
+    console.log(addNum([-2, -1, 0, 99], 2));
+
+    function removeEgg(foods) {
+      let numberEgg = 0;
+
+      return foods.filter((food) => {
+        if(food === 'egg' && numberEgg < 2) {
+          numberEgg++;
+          return false;
+        }
+        return true;
+    });
+    
+    }
+    console.log(removeEgg(['egg', 'apple', 'egg', 'egg', 'ham']));
+
+
+   </script>
+  </body>
+</html>
+
+
+
+
+
+
